@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensory Worlds — Neurodivergent Affinity Group</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-teal: #5EEAD4;
+            --deep-teal: #14B8A6;
+            --soft-purple: #C084FC;
+            --gentle-lavender: #B19CD9;
+            --warm-rose: #FDA4AF;
+            --soft-coral: #F4A09C;
+            --calm-blue: #93C5FD;
+            --sage-green: #87A878;
+            --amber: #FBBF24;
+            --midnight: #1E293B;
+            --slate: #475569;
+            --pearl: #F8FAFC;
+            --gradient-calm: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-nature: linear-gradient(135deg, #5EEAD4 0%, #87A878 100%);
+            --gradient-warm: linear-gradient(135deg, #FDA4AF 0%, #C084FC 100%);
+            --gradient-sensory: linear-gradient(135deg, #87A878 0%, #93C5FD 100%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #87A87810 0%, #93C5FD10 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            line-height: 1.7;
+        }
+
+        /* Floating background shapes */
+        .bg-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.12;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-shape-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--sage-green);
+            top: -200px;
+            left: -150px;
+            animation: drift 40s infinite ease-in-out;
+        }
+
+        .bg-shape-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--gentle-lavender);
+            bottom: -150px;
+            right: -100px;
+            animation: drift 35s infinite ease-in-out reverse;
+        }
+
+        .bg-shape-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-teal);
+            top: 40%;
+            right: 10%;
+            animation: drift 30s infinite ease-in-out 5s;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(15px, -10px) scale(1.03); }
+            50% { transform: translate(-8px, 15px) scale(0.98); }
+            75% { transform: translate(10px, 8px) scale(1.01); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .session-badge {
+            display: inline-block;
+            background: var(--gradient-sensory);
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-calm);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            color: var(--slate);
+            font-size: 1.15rem;
+        }
+
+        /* Navigation */
+        .nav-container {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1.1rem;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.active {
+            background: var(--gradient-sensory);
+            color: white;
+        }
+
+        .nav-btn:focus {
+            outline: 3px solid var(--sage-green);
+            outline-offset: 2px;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-sensory);
+        }
+
+        .card-warm::before { background: var(--gradient-warm); }
+        .card-calm::before { background: var(--gradient-calm); }
+
+        .card h2 {
+            color: var(--midnight);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            background: var(--gradient-sensory);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .icon-warm { background: var(--gradient-warm); }
+        .icon-calm { background: var(--gradient-calm); }
+
+        .timing {
+            margin-left: auto;
+            background: rgba(135, 168, 120, 0.12);
+            color: var(--sage-green);
+            padding: 0.3rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Agenda */
+        .agenda-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .agenda-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.06) 0%, rgba(147, 197, 253, 0.06) 100%);
+            border-radius: 12px;
+            border-left: 4px solid var(--sage-green);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .agenda-step:hover {
+            transform: translateX(5px);
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.12) 0%, rgba(147, 197, 253, 0.12) 100%);
+        }
+
+        .agenda-step.current {
+            border-left-color: var(--deep-teal);
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1) 0%, rgba(94, 234, 212, 0.1) 100%);
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
+            background: var(--sage-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .agenda-step.current .step-number {
+            background: var(--deep-teal);
+        }
+
+        .step-content h4 {
+            color: var(--midnight);
+            font-size: 0.95rem;
+            margin-bottom: 0.15rem;
+        }
+
+        .step-content p {
+            color: var(--slate);
+            font-size: 0.85rem;
+        }
+
+        .step-time {
+            margin-left: auto;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--sage-green);
+            background: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 8px;
+        }
+
+        /* Content sections */
+        .section-intro {
+            color: var(--slate);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .key-message {
+            background: linear-gradient(135deg, rgba(135, 168, 120, 0.1) 0%, rgba(135, 168, 120, 0.05) 100%);
+            border-left: 4px solid var(--sage-green);
+            padding: 1.25rem 1.5rem;
+            border-radius: 0 14px 14px 0;
+            margin: 1.5rem 0;
+            font-size: 1.05rem;
+        }
+
+        .key-message strong {
+            color: var(--deep-teal);
+        }
+
+        .key-message.warm {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.1) 0%, rgba(253, 164, 175, 0.05) 100%);
+            border-left-color: var(--warm-rose);
+        }
+
+        .key-message.calm {
+            background: linear-gradient(135deg, rgba(147, 197, 253, 0.1) 0%, rgba(147, 197, 253, 0.05) 100%);
+            border-left-color: var(--calm-blue);
+        }
+
+        /* Pass reminder */
+        .pass-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(94, 234, 212, 0.08);
+            padding: 1rem 1.25rem;
+            border-radius: 12px;
+            margin: 1.25rem 0;
+            font-size: 0.95rem;
+            color: var(--slate);
+        }
+
+        .pass-box .symbol {
+            font-size: 1.4rem;
+            color: var(--deep-teal);
+        }
+
+        /* Sensory systems display */
+        .systems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .system-block {
+            background: white;
+            border: 2px solid rgba(135, 168, 120, 0.15);
+            border-radius: 16px;
+            padding: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .system-block:hover {
+            border-color: var(--sage-green);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .system-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .system-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .system-header h4 {
+            color: var(--midnight);
+            font-size: 1rem;
+        }
+
+        .system-header span {
+            color: var(--slate);
+            font-size: 0.85rem;
+            font-weight: normal;
+        }
+
+        .system-examples {
+            font-size: 0.9rem;
+            color: var(--slate);
+        }
+
+        .system-examples strong {
+            color: var(--deep-teal);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .system-examples p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Discussion prompts */
+        .discussion-section {
+            margin: 1.5rem 0;
+        }
+
+        .discussion-section h3 {
+            color: var(--deep-teal);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .prompt-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .prompt-item {
+            background: linear-gradient(135deg, rgba(147, 197, 253, 0.08) 0%, rgba(192, 132, 252, 0.08) 100%);
+            border-radius: 14px;
+            padding: 1.25rem;
+            border-left: 3px solid var(--soft-purple);
+        }
+
+        .prompt-item h4 {
+            color: var(--midnight);
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .prompt-item p {
+            color: var(--slate);
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* Research callout */
+        .research-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.08) 0%, rgba(251, 191, 36, 0.04) 100%);
+            border: 2px dashed rgba(251, 191, 36, 0.4);
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+        }
+
+        .research-box h4 {
+            color: #B45309;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .research-box p {
+            color: var(--slate);
+            font-size: 0.95rem;
+        }
+
+        /* Scripts/Language box */
+        .language-grid {
+            display: grid;
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .language-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid rgba(135, 168, 120, 0.2);
+        }
+
+        @media (max-width: 600px) {
+            .language-item {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .language-item .instead {
+            color: var(--slate);
+            font-size: 0.9rem;
+        }
+
+        .language-item .instead::before {
+            content: "Instead of: ";
+            font-weight: 600;
+            color: var(--warm-rose);
+        }
+
+        .language-item .try {
+            color: var(--midnight);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .language-item .try::before {
+            content: "Try: ";
+            font-weight: 600;
+            color: var(--deep-teal);
+        }
+
+        /* Affirmation */
+        .affirmation {
+            background: var(--gradient-nature);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .affirmation h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+        }
+
+        .affirmation p {
+            font-size: 1.1rem;
+            line-height: 2;
+            font-style: italic;
+        }
+
+        /* Check-in options */
+        .checkin-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .checkin-option {
+            background: white;
+            border: 2px solid rgba(135, 168, 120, 0.2);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .checkin-option .symbol {
+            font-size: 1.5rem;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .checkin-option h4 {
+            font-size: 0.9rem;
+            color: var(--midnight);
+            margin-bottom: 0.2rem;
+        }
+
+        .checkin-option p {
+            font-size: 0.8rem;
+            color: var(--slate);
+        }
+
+        /* Sensory diet section */
+        .diet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .diet-card {
+            padding: 1.25rem;
+            border-radius: 14px;
+            background: white;
+            border: 2px solid rgba(135, 168, 120, 0.15);
+        }
+
+        .diet-card h4 {
+            color: var(--deep-teal);
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .diet-card p {
+            color: var(--slate);
+            font-size: 0.9rem;
+        }
+
+        /* Takeaway section */
+        .takeaway-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            padding-left: 1rem;
+        }
+
+        .takeaway-options li {
+            color: var(--slate);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-btn { 
+                padding: 0.5rem 0.9rem; 
+                font-size: 0.8rem;
+            }
+            .systems-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-shape bg-shape-1" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-2" aria-hidden="true"></div>
+    <div class="bg-shape bg-shape-3" aria-hidden="true"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="session-badge">Neurodivergent Affinity Group</div>
+            <h1>Sensory Worlds</h1>
+            <p class="subtitle">Understanding Your Sensory Self & Communicating Your Needs</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-container">
+            <button class="nav-btn active" onclick="showPage(0)">◎ Agenda</button>
+            <button class="nav-btn" onclick="showPage(1)">◈ Check-In</button>
+            <button class="nav-btn" onclick="showPage(2)">⬡ The 8 Systems</button>
+            <button class="nav-btn" onclick="showPage(3)">◇ Discussion</button>
+            <button class="nav-btn" onclick="showPage(4)">✦ Close</button>
+        </nav>
+
+        <!-- PAGE 0: AGENDA -->
+        <section class="page active" id="page-0">
+            <article class="card">
+                <h2>
+                    <div class="icon-box">◎</div>
+                    Today's Session
+                    <span class="timing">60 min</span>
+                </h2>
+
+                <p class="section-intro">
+                    Today we're exploring how neurodivergent people experience the sensory world differently — and how to communicate those needs without apologizing for them.
+                </p>
+
+                <div class="key-message">
+                    <strong>The Big Idea:</strong> Sensory processing differences are neurological, not character flaws. Understanding YOUR sensory profile is the first step toward advocating for your needs.
+                </div>
+
+                <h3 style="color: var(--deep-teal); margin: 1.5rem 0 1rem; font-size: 1.1rem;">Session Flow</h3>
+
+                <div class="agenda-flow">
+                    <div class="agenda-step current" onclick="showPage(1)">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Sensory Arrival Check-In</h4>
+                            <p>How is your nervous system arriving?</p>
+                        </div>
+                        <span class="step-time">8 min</span>
+                    </div>
+                    <div class="agenda-step" onclick="showPage(2)">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>The 8 Sensory Systems</h4>
+                            <p>Beyond the 5 you learned in school</p>
+                        </div>
+                        <span class="step-time">15 min</span>
+                    </div>
+                    <div class="agenda-step" onclick="showPage(3)">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Group Discussion</h4>
+                            <p>Sharing, validation & strategies</p>
+                        </div>
+                        <span class="step-time">25 min</span>
+                    </div>
+                    <div class="agenda-step" onclick="showPage(4)">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Takeaways & Close</h4>
+                            <p>Key learnings and affirmation</p>
+                        </div>
+                        <span class="step-time">12 min</span>
+                    </div>
+                </div>
+
+                <div class="pass-box">
+                    <span class="symbol">◇</span>
+                    <div><strong>Passes are always welcome.</strong> You can participate in whatever way feels right for your nervous system today.</div>
+                </div>
+            </article>
+
+            <article class="card card-warm">
+                <h2>
+                    <div class="icon-box icon-warm">✧</div>
+                    Participation Reminders
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1rem;">
+                    This space is designed WITH sensory differences in mind:
+                </p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+                    <div class="key-message" style="margin: 0;">
+                        <strong>Movement Welcome</strong><br>
+                        <span style="font-weight: normal;">Fidget, stim, stand, stretch</span>
+                    </div>
+                    <div class="key-message warm" style="margin: 0;">
+                        <strong>Breaks Available</strong><br>
+                        <span style="font-weight: normal;">Step out anytime</span>
+                    </div>
+                    <div class="key-message calm" style="margin: 0;">
+                        <strong>Pass on Anything</strong><br>
+                        <span style="font-weight: normal;">"Pass" or "here" is enough</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- PAGE 1: CHECK-IN -->
+        <section class="page" id="page-1">
+            <article class="card">
+                <h2>
+                    <div class="icon-box">◈</div>
+                    Sensory Arrival Check-In
+                    <span class="timing">8 min</span>
+                </h2>
+
+                <p class="section-intro">
+                    Before we dive in, let's notice how our sensory systems are arriving today.
+                </p>
+
+                <div class="key-message">
+                    <strong>Check-In Prompt:</strong> "My name is ___ and my sensory system is arriving feeling ___."
+                </div>
+
+                <h3 style="color: var(--deep-teal); margin: 1.5rem 0 1rem; font-size: 1rem;">You might notice you're feeling:</h3>
+
+                <div class="checkin-options">
+                    <div class="checkin-option">
+                        <span class="symbol">◎</span>
+                        <h4>Regulated</h4>
+                        <p>Calm, settled, open</p>
+                    </div>
+                    <div class="checkin-option">
+                        <span class="symbol">⚡</span>
+                        <h4>Activated</h4>
+                        <p>Buzzy, alert, energized</p>
+                    </div>
+                    <div class="checkin-option">
+                        <span class="symbol">≋</span>
+                        <h4>Overwhelmed</h4>
+                        <p>Too much input already</p>
+                    </div>
+                    <div class="checkin-option">
+                        <span class="symbol">◇</span>
+                        <h4>Under-stimulated</h4>
+                        <p>Foggy, seeking input</p>
+                    </div>
+                    <div class="checkin-option">
+                        <span class="symbol">△</span>
+                        <h4>Mixed</h4>
+                        <p>Different across systems</p>
+                    </div>
+                    <div class="checkin-option">
+                        <span class="symbol">✧</span>
+                        <h4>Not Sure</h4>
+                        <p>Still checking in</p>
+                    </div>
+                </div>
+
+                <div class="pass-box">
+                    <span class="symbol">◇</span>
+                    <div>You can also just say "here" or "present" — that counts as checking in.</div>
+                </div>
+            </article>
+
+            <article class="card card-calm">
+                <h2>
+                    <div class="icon-box icon-calm">≋</div>
+                    Quick Sensory Scan
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1rem;">
+                    Take a moment to notice your current sensory environment:
+                </p>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem;">
+                    <div class="key-message" style="margin: 0;">
+                        <strong>◉ Light</strong><br>
+                        <span style="font-weight: normal;">Is it comfortable for your eyes?</span>
+                    </div>
+                    <div class="key-message" style="margin: 0;">
+                        <strong>◉ Sound</strong><br>
+                        <span style="font-weight: normal;">What's the noise level?</span>
+                    </div>
+                    <div class="key-message" style="margin: 0;">
+                        <strong>◉ Touch</strong><br>
+                        <span style="font-weight: normal;">What textures are you feeling?</span>
+                    </div>
+                    <div class="key-message" style="margin: 0;">
+                        <strong>◉ Body</strong><br>
+                        <span style="font-weight: normal;">Where is tension or ease?</span>
+                    </div>
+                </div>
+
+                <div class="research-box">
+                    <h4>◈ Research Note</h4>
+                    <p>Studies show that 70-90% of autistic people and up to 60% of people with ADHD experience significant sensory processing differences. You're not alone, and you're not "being difficult."</p>
+                </div>
+            </article>
+        </section>
+
+        <!-- PAGE 2: THE 8 SYSTEMS -->
+        <section class="page" id="page-2">
+            <article class="card">
+                <h2>
+                    <div class="icon-box">⬡</div>
+                    The 8 Sensory Systems
+                    <span class="timing">15 min</span>
+                </h2>
+
+                <p class="section-intro">
+                    You probably learned about 5 senses in school. But we actually have <strong>8 sensory systems</strong> — and neurodivergent people often experience each one differently.
+                </p>
+
+                <div class="systems-grid">
+                    <!-- Visual -->
+                    <div class="system-block">
+                        <div class="system-header">
+                            <div class="system-icon" style="background: linear-gradient(135deg, #60A5FA, #3B82F6);">◉</div>
+                            <h4>Visual <span>— Light, color, patterns</span></h4>
+                        </div>
+                        <div class="system-examples">
+                            <p><strong>Hyper:</strong> Fluorescent lights painful, busy patterns overwhelming, eye contact difficult</p>
+                            <p><strong>Hypo:</strong> Seeking bright colors, drawn to movement, may miss visual details</p>
+                        </div>
+                    </div>
+
+                    <!-- Auditory -->
+                    <div class="system-block">
+                        <div class="system-header">
+                            <div class="system-icon" style="background: linear-gradient(135deg, #8B5CF6, #7C3AED);">◎</div>
+                            <h4>Auditory <span>— Sound, filtering</span></h4>
+                        </div>
+                        <div class="system-examples">
+                            <p><strong>Hyper:</strong> Background noise prevents focus, certain sounds feel painful, easily startled</p>
+                            <p><strong>Hypo:</strong> Need loud music, may not respond to name, seeking auditory input</p>
+                        </div>
+                    </div>
+
+                    <!-- Tactile -->
+                    <div class="system-block">
+                        <div class="system-header">
+                            <div class="system-icon" style="background: linear-gradient(135deg, #F472B6, #EC4899);">△</div>
+                            <h4>Tactile <span>— Touch, texture</span></h4>
+                        </div>
+                        <div class="system-examples">
+                            <p><strong>Hyper:</strong> Clothing tags unbearable, light touch painful, specific fabric requirements</p>
+                            <p><strong>Hypo:</strong> Seeking firm pressure, touching everything, needing heavy blankets</p>
+                        </div>
+                    </div>
+
+                    <!-- Olfactory -->
+                    <div class="system-block">
+                        <div class="system-header">
+                            <div class="system-icon" style="background: linear-gradient(135deg, #34D399, #10B981);">◇</div>
+                            <h4>Olfactory <span>— Smell</span></h4>
+                        </div>
+                        <div class="system-examples">
+                            <p><strong>Hyper:</strong> Perfumes trigger headaches, food smells overwhelming</p>
+                            <p><strong>Hypo:</strong> May not notice strong odors, seeking scents</p>
+                        </div>
+                    </div>
+
+                    <!-- Gustatory -->
+                    <div class="system-block">
+                        <div class="system-header">
+                            <div class="system-icon" style="background: linear-gradient(135deg, #FBBF24, #F59E0B);">✧</div>
+                            <h4>Gustatory <span>— Taste, oral texture</span></h4>
+                        </div>
+                        <div class="system-examples">
+                            <p><strong>Hyper:</strong> Strong flavor reactions, texture aversions, limited food preferences (not "picky" — sensory!)</p>
+                            <p><strong>Hypo:</strong> Preferring intense flavors, oral seeking behaviors</p>
+                        </div>
+                    </div>
+
+                    <!-- Vestibular -->
+                    <div class="system-block">
+                        <div class="system-header">
+                            <div class="system-icon" style="background: linear-gradient(135deg, #F97316, #EA580C);">⟳</div>
+                            <h4>Vestibular <span>— Balance, movement</span></h4>
+                        </div>
+                        <div class="system-examples">
+                            <p><strong>Hyper:</strong> Motion sickness, fear of heights, disliking sudden movement</p>
+                            <p><strong>Hypo:</strong> Seeking spinning/swinging, constant movement, loving rollercoasters</p>
+                        </div>
+                    </div>
+
+                    <!-- Proprioceptive -->
+                    <div class="system-block">
+                        <div class="system-header">
+                            <div class="system-icon" style="background: linear-gradient(135deg, #14B8A6, #0D9488);">⬡</div>
+                            <h4>Proprioceptive <span>— Body awareness</span></h4>
+                        </div>
+                        <div class="system-examples">
+                            <p><strong>Hyper:</strong> Overwhelmed by physical exertion, preferring stillness</p>
+                            <p><strong>Hypo:</strong> Needing heavy work, crashing into things, seeking deep pressure</p>
+                        </div>
+                    </div>
+
+                    <!-- Interoceptive -->
+                    <div class="system-block">
+                        <div class="system-header">
+                            <div class="system-icon" style="background: linear-gradient(135deg, #EC4899, #DB2777);">♡</div>
+                            <h4>Interoceptive <span>— Internal signals</span></h4>
+                        </div>
+                        <div class="system-examples">
+                            <p><strong>Hyper:</strong> Every internal sensation feels intense, overwhelmed by body signals</p>
+                            <p><strong>Hypo:</strong> Not noticing hunger/thirst until extreme, delayed pain response, difficulty identifying emotions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="key-message">
+                    <strong>Key Insight:</strong> Most neurodivergent people have a <strong>mixed profile</strong> — hyper in some systems, hypo in others. You might be overwhelmed by sound but seek movement. This is normal and valid.
+                </div>
+
+                <div class="research-box">
+                    <h4>◈ It's Neurological, Not Behavioral</h4>
+                    <p>When someone says "just ignore it" or "you're being too sensitive" — they're asking you to override your nervous system. That's not a reasonable request. Your sensory experience is real and valid.</p>
+                </div>
+            </article>
+
+            <article class="card card-warm">
+                <h2>
+                    <div class="icon-box icon-warm">△</div>
+                    The Sensory Diet Concept
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1rem;">
+                    Just like nutritional needs, your nervous system needs balanced sensory input throughout the day. A "sensory diet" isn't about restriction — it's about meeting your needs proactively.
+                </p>
+
+                <div class="diet-grid">
+                    <div class="diet-card">
+                        <h4>⚡ Alerting Input</h4>
+                        <p>Cold water, movement, bright light, crunchy food — when you need to wake up</p>
+                    </div>
+                    <div class="diet-card">
+                        <h4>≋ Calming Input</h4>
+                        <p>Deep pressure, dim light, rhythmic movement, warm drinks — when you need to settle</p>
+                    </div>
+                    <div class="diet-card">
+                        <h4>◎ Organizing Input</h4>
+                        <p>Heavy work, proprioceptive input, routine — when you need to focus</p>
+                    </div>
+                </div>
+
+                <div class="key-message warm">
+                    <strong>Reframe:</strong> Sensory breaks aren't indulgent. They're neurological necessities. Meeting your sensory needs BEFORE overwhelm is self-advocacy, not weakness.
+                </div>
+            </article>
+        </section>
+
+        <!-- PAGE 3: DISCUSSION -->
+        <section class="page" id="page-3">
+            <article class="card">
+                <h2>
+                    <div class="icon-box icon-calm">◇</div>
+                    Group Discussion
+                    <span class="timing">25 min</span>
+                </h2>
+
+                <p class="section-intro">
+                    Let's explore our sensory experiences together. Share what feels comfortable — listening is also participation.
+                </p>
+
+                <div class="discussion-section">
+                    <h3>◈ Discussion Prompts</h3>
+                    
+                    <div class="prompt-list">
+                        <div class="prompt-item">
+                            <h4>What sensory difference have you been told to "just get over"?</h4>
+                            <p>What was the impact of that dismissal?</p>
+                        </div>
+
+                        <div class="prompt-item">
+                            <h4>What sensory accommodation do you wish you could ask for but haven't?</h4>
+                            <p>What gets in the way of asking?</p>
+                        </div>
+
+                        <div class="prompt-item">
+                            <h4>What's a sensory need you've learned to meet for yourself?</h4>
+                            <p>How did you figure it out?</p>
+                        </div>
+
+                        <div class="prompt-item">
+                            <h4>How does your sensory profile affect your relationships or work?</h4>
+                            <p>What do you wish others understood?</p>
+                        </div>
+
+                        <div class="prompt-item">
+                            <h4>Which of the 8 systems resonated most with you?</h4>
+                            <p>Was there one that surprised you or helped you understand yourself better?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pass-box">
+                    <span class="symbol">◇</span>
+                    <div>Pass is always available. Listening is participation.</div>
+                </div>
+            </article>
+
+            <article class="card card-warm">
+                <h2>
+                    <div class="icon-box icon-warm">✦</div>
+                    Communicating Sensory Needs
+                </h2>
+
+                <p style="color: var(--slate); margin-bottom: 1rem;">
+                    Scripts for advocating without over-explaining or apologizing:
+                </p>
+
+                <div class="language-grid">
+                    <div class="language-item">
+                        <span class="instead">"Sorry, I'm weird about sounds"</span>
+                        <span class="try">"I work better when I can wear headphones"</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="instead">"This is overwhelming, I can't..."</span>
+                        <span class="try">"I need a sensory break. I'll be back in 10 minutes."</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="instead">Long explanation of your diagnosis</span>
+                        <span class="try">"That's a sensory thing for me." (A complete sentence!)</span>
+                    </div>
+                    <div class="language-item">
+                        <span class="instead">Suffering in silence</span>
+                        <span class="try">"This environment is challenging for me because..."</span>
+                    </div>
+                </div>
+
+                <div class="key-message">
+                    <strong>Remember:</strong> You don't owe anyone your diagnosis or a detailed explanation. "That's a sensory thing for me" is a complete sentence.
+                </div>
+
+                <div class="discussion-section" style="margin-top: 1.5rem;">
+                    <h3>◇ Language Discussion</h3>
+                    <div class="prompt-list">
+                        <div class="prompt-item">
+                            <h4>What language do you currently use (or want to use) to communicate sensory needs?</h4>
+                            <p>What feels comfortable? What feels scary?</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- PAGE 4: CLOSE -->
+        <section class="page" id="page-4">
+            <article class="card">
+                <h2>
+                    <div class="icon-box">✦</div>
+                    Takeaways & Close
+                    <span class="timing">12 min</span>
+                </h2>
+
+                <p class="section-intro">
+                    What are you taking with you from today?
+                </p>
+
+                <div class="key-message">
+                    <strong>Share one thing:</strong>
+                    <ul class="takeaway-options">
+                        <li>A sensory system you now understand better</li>
+                        <li>Language for communicating a need</li>
+                        <li>Validation that your experience is real and neurological</li>
+                        <li>Something you want to try this week</li>
+                        <li>A question you're still sitting with</li>
+                    </ul>
+                </div>
+
+                <div class="discussion-section">
+                    <h3>◎ Closing Check-Out</h3>
+                    <div class="key-message calm">
+                        <strong>One word or phrase</strong> for how you're leaving today.
+                    </div>
+                </div>
+            </article>
+
+            <article class="card card-calm">
+                <h2>
+                    <div class="icon-box icon-calm">◎</div>
+                    Key Messages
+                </h2>
+
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; margin: 1rem 0;">
+                    <div class="key-message" style="margin: 0;">
+                        Sensory processing differences are <strong>neurological</strong>, not character flaws.
+                    </div>
+                    <div class="key-message" style="margin: 0;">
+                        You have <strong>8 sensory systems</strong>, and your profile is likely mixed.
+                    </div>
+                    <div class="key-message" style="margin: 0;">
+                        Sensory needs are <strong>real needs</strong> — not preferences, not being difficult.
+                    </div>
+                    <div class="key-message" style="margin: 0;">
+                        You don't owe anyone a diagnosis to ask for what you need.
+                    </div>
+                </div>
+
+                <div class="affirmation">
+                    <h3>Today's Affirmation</h3>
+                    <p>
+                        My sensory needs are real and valid.<br>
+                        I don't have to apologize for how my nervous system works.<br>
+                        Understanding myself is the first step to advocating for myself.<br>
+                        I deserve environments that work for my brain.
+                    </p>
+                </div>
+
+                <div class="research-box" style="margin-top: 1.5rem;">
+                    <h4>◈ Between Sessions</h4>
+                    <p>This week, try noticing <strong>one sensory experience each day</strong> — something that overwhelms you OR something that regulates you. Just notice, with curiosity and without judgment.</p>
+                </div>
+            </article>
+        </section>
+    </div>
+
+    <script>
+        function showPage(index) {
+            const pages = document.querySelectorAll('.page');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            const agendaSteps = document.querySelectorAll('.agenda-step');
+
+            pages.forEach((page, i) => {
+                page.classList.toggle('active', i === index);
+            });
+
+            navBtns.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+
+            // Update agenda highlighting
+            agendaSteps.forEach((step, i) => {
+                step.classList.toggle('current', i === index - 1 || (index === 0 && i === 0));
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            const currentPage = Array.from(document.querySelectorAll('.page')).findIndex(p => p.classList.contains('active'));
+            const totalPages = document.querySelectorAll('.page').length;
+            
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                if (currentPage < totalPages - 1) {
+                    showPage(currentPage + 1);
+                }
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                if (currentPage > 0) {
+                    showPage(currentPage - 1);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
